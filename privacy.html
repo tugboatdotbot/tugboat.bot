@@ -37,37 +37,46 @@ code { font-size: 0.88em; }
 <main class="page">
 <p class="back"><a href="./">← Tugboat</a></p>
 <h1>Privacy</h1>
-<p class="meta">Last updated: November 18, 2026.</p>
+<p class="meta">Last updated: December 7, 2026.</p>
 
 <div class="short">
 <h2>The short version</h2>
 <ul>
-	<li>Tugboat runs on your own computer. We, the people who make it, run no server for it. We receive none of your data and cannot see your mailbox.</li>
+	<li>Tugboat runs in one of two places: on your own computer, or, during early access, on a small private server that we set up for you alone.</li>
+	<li>It reads your mail, your calendar and your WhatsApp and Signal messages, to tell you what matters and to prepare replies. It changes nothing in your mailbox.</li>
 	<li>It sends an email only when you have read it on a card and pressed Send. It sends that exact text, once.</li>
-	<li>Google's permission is "Send email on your behalf", plus seeing which email address you signed in with. It cannot read your mail.</li>
-	<li>To write summaries and replies, Tugboat passes the text of your messages to the AI model you use (today Claude, by Anthropic), through your own account. That provider's terms apply.</li>
+	<li>To do this work, Tugboat passes the text it needs to an AI model (today Claude, by Anthropic). Your data is not used to train AI models, not sold, and not used for advertising.</li>
+	<li>Nobody on our side reads your mail or messages.</li>
 	<li>You can take the permission away at any time, on Tugboat's page or in your Google account.</li>
 </ul>
 </div>
 
 <h2>Who is responsible for what</h2>
 <ul>
-	<li><b>Tugboat</b> is software you install and run on a computer of your own. Everything it keeps is in files on that computer.</li>
-	<li><b>We</b> write Tugboat. We do not operate it for you. We have no server it reports to, and no copy of anything it reads, writes or sends.</li>
-	<li><b>The AI model provider</b> (Anthropic, for Claude) processes the text Tugboat sends it, under your own account and the provider's own <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>.</li>
-	<li><b>Google</b> delivers the emails you send and keeps them in your mailbox, under Google's own terms.</li>
+	<li><b>On your own computer:</b> Tugboat is software you install and run. Everything it keeps is in files on that computer. We do not operate it for you, we have no server it reports to, and we have no copy of anything it reads, writes or sends.</li>
+	<li><b>On an early-access server:</b> we rent a small server for you (from DigitalOcean, in the United States) and run Tugboat on it. One server holds one person. Nothing on it is shared with another person's Tugboat. We keep it updated and repair it, and to do that we can sign in to the server. We do not open your mail, your messages or your files.</li>
+	<li><b>The AI model provider</b> (Anthropic, for Claude) processes the text Tugboat sends it. On your own computer this goes through your own account. On an early-access server it goes through our account. Anthropic's terms for this kind of account say the text is not used to train its models. Anthropic's own <a href="https://www.anthropic.com/legal/privacy">privacy policy</a> applies.</li>
+	<li><b>Google</b> delivers the emails you send and keeps your mailbox and calendar, under Google's own terms.</li>
 </ul>
 
 <h2>What it reads</h2>
-<p>Tugboat reads mail, WhatsApp and Signal messages that a separate program copies into a store on your computer. It reads them only; it does not mark anything as read, change anything or delete anything. To tell you what matters, keep your list and write replies, it sends the text it needs to the AI model.</p>
-<p>The Google permission described below is only for sending. It is not how Tugboat reads your mail.</p>
+<ul>
+	<li><b>Mail:</b> with the Google permission described below, or, if you set it up that way, with a mailbox password you made for it.</li>
+	<li><b>Calendar:</b> with the Google permission described below.</li>
+	<li><b>WhatsApp and Signal:</b> as a linked device, the same way WhatsApp Web works. You link it yourself and can remove it in WhatsApp or Signal at any time.</li>
+</ul>
+<p>It reads only. It does not mark anything as read, change anything or delete anything. Copies of what it read are kept on the computer or server where your Tugboat runs, so it can find things again.</p>
+<p>To tell you what matters, keep your list and write replies, it sends the text it needs to the AI model.</p>
 
 <h2>What it asks Google for, and why</h2>
-<p>When you press Connect for a mailbox, Google asks you to allow two things:</p>
+<p>When you press Connect Google, Google asks you to allow these:</p>
 <div class="table"><table>
 	<tr><th>Permission</th><th>What it allows</th><th>Why Tugboat needs it</th></tr>
-	<tr><td><b>Send email on your behalf</b> (<code>gmail.send</code>)</td><td>Sending an email from that address. It does not allow reading, searching or deleting mail</td><td>To send a reply you approved on a card</td></tr>
-	<tr><td><b>Your email address</b> (<code>openid</code>, <code>email</code>)</td><td>Seeing which address signed in, and nothing else of your account</td><td>To check that you connected the mailbox you meant to</td></tr>
+	<tr><td><b>View your email messages and settings</b> (<code>gmail.readonly</code>)</td><td>Reading your mail and its labels. It does not allow changing or deleting mail.</td><td>Needed to tell you what matters and to prepare replies.</td></tr>
+	<tr><td><b>Send email on your behalf</b> (<code>gmail.send</code>)</td><td>Sending an email from your address.</td><td>Needed to send a reply you approved on a card.</td></tr>
+	<tr><td><b>See your calendars</b> (<code>calendar.readonly</code>)</td><td>Reading your calendars and events.</td><td>Needed to know your day and what is coming.</td></tr>
+	<tr><td><b>View and edit events</b> (<code>calendar.events</code>)</td><td>Adding or changing an event.</td><td>Tugboat does this only when you ask it to. Today it only reads.</td></tr>
+	<tr><td><b>Your email address</b> (<code>openid</code>, <code>email</code>)</td><td>Seeing which address signed in, and nothing else of your account.</td><td>Needed to check that you connected the mailbox you meant to.</td></tr>
 </table></div>
 
 <h2>When it sends</h2>
@@ -78,26 +87,29 @@ code { font-size: 0.88em; }
 </ul>
 
 <h2>What it keeps, and where</h2>
-<p>All on your computer:</p>
+<p>All on the computer or server where your Tugboat runs:</p>
 <ul>
-	<li>Google's permission for each mailbox you connected, in a file of its own. It is never shown on the page, written to a log, or given to the AI model.</li>
+	<li>Google's permission, in a file of its own. It is never shown on the page, written to a log, or given to the AI model.</li>
+	<li>Copies of the mail, events and messages it read.</li>
 	<li>For each email it sent: Google's id for the message and for its thread, and a status number.</li>
-	<li>The cards, your list and the record of what Tugboat did, in plain files.</li>
+	<li>The cards, your list and the record of what Tugboat did.</li>
 </ul>
-<p>Nothing of this is sent to us. Another program running under the same Windows user can read these files, as it can read any of that user's files. The sending permission lets such a program send mail as you, but not read it.</p>
+<p>On your own computer, nothing of this is sent to us. Another program running under the same user can read these files, as it can read any of that user's files.</p>
+<p>On an early-access server, these files are on the server we rent for you. When you stop using Tugboat, or ask us to, we delete the server and everything on it. Write to <a href="mailto:hello@tugboat.bot">hello@tugboat.bot</a>.</p>
 
 <h2>What it never does</h2>
 <ul>
 	<li>It does not sell, rent or share your data with anyone.</li>
 	<li>It does not use your data for advertising.</li>
-	<li>Nobody on our side reads your mail or messages; we have no access to them.</li>
-	<li>Nothing it receives from Google through the sending permission reaches the AI model: not the address you signed in with, not Google's ids for a sent message, not Google's answer when a send fails. The AI is told only that a reply was sent.</li>
+	<li>It does not use your data, or let it be used, to train AI models.</li>
+	<li>Nobody on our side reads your mail or messages. On an early-access server we could reach the files to repair the server; we do not open them, and we would ask you first if a repair ever needed it.</li>
+	<li>The AI model gets the text of the mail, events and messages it needs for your requests. It never gets Google's permission itself.</li>
 </ul>
-<p>Tugboat's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+<p>Tugboat's use and transfer of information received from Google APIs to any other app adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
 <h2>How to take the permission away</h2>
 <ol>
-	<li><b>On Tugboat's page:</b> open the status panel and press <b>Disconnect</b> for the mailbox. That deletes Google's permission from your computer.</li>
+	<li><b>On Tugboat's page:</b> open Settings, then Status, and press <b>Disconnect</b> for the mailbox. That deletes Google's permission from the computer or server.</li>
 	<li><b>At Google:</b> go to <a href="https://myaccount.google.com/linkedapps">your Google Account's third-party connections</a>, signed in as that address. Choose Tugboat, then <b>See details</b>, <b>Remove access</b>, <b>Confirm</b>.</li>
 </ol>
 <p>The permission also ends by itself if you change your Google password, or if Tugboat does not use it for six months.</p>
