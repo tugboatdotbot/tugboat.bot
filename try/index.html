@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Try Tugboat free for a week</title>
+<meta name="description" content="Your own AI assistant on a private machine, free for a week. No card, nothing to install.">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<style>
+/* tugboat.bot/try/: the free week. Form, confirm, status and delete on one page. Colours, fonts, the button and the
+   inputs are copied from the front page (site/tugboat-bot/index.html), so the two read as one site. Phone first: one
+   column, nothing wider than the screen, one main button per state, no box inside a box. */
+:root {
+	--bg: #f6f3ec; --panel: #fffdf8; --ink: #1d2733; --soft: #5b6573; --line: #e2dccf;
+	--hull: #c8432b; --tb-k: #1d2733; --cabin: #f2e6c9; --sea: #2f6f8f; --accent: #c8432b; --accent-ink: #fff; --ok: #2f8a5a;
+	--font-head: 'Fraunces', Georgia, serif;
+	--font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+	--bg: #121820; --panel: #18202a; --ink: #ece7dc; --soft: #a2abb7; --line: #2a3442;
+	--tb-k: #4a5a6e; --cabin: #e9dcbc; --sea: #6fa9c6; --accent: #e8664c; --accent-ink: #121820; --ok: #5cbf8a; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+	--bg: #121820; --panel: #18202a; --ink: #ece7dc; --soft: #a2abb7; --line: #2a3442;
+	--tb-k: #4a5a6e; --cabin: #e9dcbc; --sea: #6fa9c6; --accent: #e8664c; --accent-ink: #121820; --ok: #5cbf8a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+/* overflow-wrap: a long email address wraps instead of pushing the page sideways */
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font-body); overflow-wrap: anywhere; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+p { margin: 0; }
+h1, h2 { margin: 0; font-family: var(--font-head); text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-weight: 700; font-size: clamp(2rem, 8.5vw, 2.6rem); line-height: 1.08; letter-spacing: -0.015em; }
+h2 { font-weight: 600; font-size: 1.15rem; line-height: 1.3; }
+.wrap { max-width: 34rem; margin: 0 auto; padding: 0 16px; }
+.lead { font-size: 1.1rem; color: var(--soft); }
+.soft { color: var(--soft); }
+.small { font-size: 0.9rem; color: var(--soft); }
+.note { font-weight: 600; color: var(--sea); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Top bar */
+.bar { border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; height: 3.8rem; }
+.brand { display: flex; align-items: center; gap: 0.55rem; font: 700 1.2rem var(--font-head); color: var(--ink); text-decoration: none; }
+.brand svg { width: 42px; height: 42px; }
+
+/* One state at a time */
+main.wrap { padding-top: 2.2rem; padding-bottom: 3rem; }
+.screen { display: grid; gap: 1.1rem; }
+.screen > * { min-width: 0; }
+
+/* Buttons: the front page's button; "second" for a button that is not the step we hope for (leave, delete) */
+.btn { display: inline-block; justify-self: start; background: var(--accent); color: var(--accent-ink); text-decoration: none; border: 1px solid transparent; cursor: pointer; font: 600 1rem var(--font-body); padding: 0.85rem 1.3rem; border-radius: 10px; text-align: center; }
+.btn:hover { filter: brightness(1.07); }
+.btn[disabled] { opacity: 0.6; cursor: default; filter: none; }
+.btn.second { background: transparent; color: var(--ink); border-color: var(--soft); }
+.plain { justify-self: start; background: none; border: 0; padding: 0; font: 500 0.95rem var(--font-body); color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+@media (max-width: 560px) { .btn { justify-self: stretch; width: 100%; } }
+
+/* The form */
+form { display: grid; gap: 1rem; }
+form > * { min-width: 0; }
+.field { display: grid; gap: 0.35rem; }
+.field label { font-weight: 500; }
+.field input { width: 100%; min-width: 0; font: 400 1rem var(--font-body); padding: 0.8rem 0.9rem; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.err { color: var(--accent); font-size: 0.95rem; font-weight: 500; }
+
+/* The three first steps, numbered like the front page's steps */
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+.steps li::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--cabin); color: #1d2733; font: 700 0.95rem var(--font-head); }
+
+/* A confirm line: plain text and a button, no box */
+.ask { display: grid; gap: 0.8rem; }
+.ask > p { font-weight: 500; }
+
+/* What it is: flat, like the front page's questions */
+details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0.95rem 0; margin-top: 0.6rem; }
+summary { cursor: pointer; font-weight: 600; }
+details h2 { font: 600 0.95rem/1.4 var(--font-body); margin: 1rem 0 0.3rem; }
+details ul { margin: 0; padding-left: 1.2rem; color: var(--soft); display: grid; gap: 0.3rem; }
+details p { margin-top: 0.9rem; }
+
+footer { border-top: 1px solid var(--line); padding: 1.4rem 0 2.6rem; font-size: 0.9rem; color: var(--soft); }
+footer a { color: var(--soft); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+	<defs>
+		<symbol id="tug" viewBox="0 0 120 120"><!-- the tug-bot logo, as on the front page --><rect x="53" y="8" width="14" height="20" rx="2" fill="#c8432b"/><rect x="51" y="4" width="18" height="7" rx="2.5" fill="var(--tb-k)"/><rect x="12" y="41" width="12" height="24" rx="6" fill="var(--tb-k)"/><rect x="96" y="41" width="12" height="24" rx="6" fill="var(--tb-k)"/><rect x="21" y="26" width="78" height="50" rx="25" fill="#f2e6c9"/><rect x="30" y="36" width="60" height="30" rx="15" fill="#121820"/><rect x="39.5" y="43.5" width="15" height="15" rx="7.5" fill="#e8664c" opacity="1"/><circle cx="44.45" cy="48.45" r="2" fill="#fff" opacity="0.55"/><path d="M64.5 55 Q73 44 81.5 55" stroke="#e8664c" stroke-width="5.5" fill="none" stroke-linecap="round" opacity="1"/><rect x="14" y="74" width="92" height="10" rx="5" fill="var(--tb-k)"/><path d="M19 83 H101 Q97 100 60 104 Q23 100 19 83 Z" fill="#c8432b"/><path d="M-24 113 Q-18 107 -12 113 T0 113 Q6 107 12 113 T24 113 Q30 107 36 113 T48 113 Q54 107 60 113 T72 113 Q78 107 84 113 T96 113 Q102 107 108 113 T120 113 Q126 107 132 113 T144 113" stroke="#2f6f8f" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+	</defs>
+</svg>
+
+<header class="bar">
+	<div class="wrap">
+		<a class="brand" href="../" aria-label="Tugboat home"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tug"/></svg>Tugboat</a>
+	</div>
+</header>
+
+<main class="wrap" aria-live="polite">
+	<!-- Every line a person reads is PROPOSED until the owner has seen it (v2/briefs/preview/try-page.notes.md). -->
+
+	<!-- No server address, or the stop switch is on: today's early-access list. -->
+	<section class="screen" data-screen="paused">
+		<h1>Sign-ups are paused for now.</h1>
+		<p class="lead">Join the early-access list instead: one email when it's ready. Your address isn't shared or used for anything else.</p>
+		<a class="btn" href="../#join">Get early access</a>
+	</section>
+
+	<section class="screen" data-screen="form" hidden>
+		<h1>Try Tugboat free for a week</h1>
+		<p class="lead">Your own AI assistant on a private machine. No card, nothing to install.</p>
+		<p class="note" data-if="full">Every free week is taken right now. Ask anyway: you join the waiting list and move up by yourself.</p>
+		<form id="ask" novalidate>
+			<div class="field">
+				<label for="first">Your first name</label>
+				<input id="first" name="first" type="text" required maxlength="20" autocomplete="given-name" autocapitalize="words" spellcheck="false">
+				<p class="err" data-err="first" role="alert" hidden></p>
+			</div>
+			<div class="field">
+				<label for="email">Your email</label>
+				<input id="email" name="email" type="email" required maxlength="254" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com">
+				<p class="err" data-err="email" role="alert" hidden></p>
+			</div>
+			<div class="field">
+				<label for="why">What would you use it for? <span class="soft">(optional)</span></label>
+				<input id="why" name="why" type="text" maxlength="200" autocomplete="off">
+			</div>
+			<p class="small" data-if="code">Invite code: <b data-slot="code"></b></p>
+			<button class="plain" type="button" id="has-code" data-if="!code">Have an invite code?</button>
+			<div class="field" id="code-field" hidden>
+				<label for="code">Invite code</label>
+				<input id="code" name="code" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false">
+			</div>
+			<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+			<div id="check"></div>
+			<button class="btn" type="submit" id="send">Send me the link</button>
+			<p class="err" data-err="form" role="alert" hidden></p>
+			<p class="small">We email you a link to confirm. One week, then it's deleted. <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p>
+		</form>
+		<details>
+			<summary>What it is, and what we keep</summary>
+			<h2>What it is</h2>
+			<ul>
+				<li>An early test. One machine, one person, at Fly.io in the US.</li>
+				<li>It reads the accounts you connect (Gmail and your calendar), tells you what matters and gets replies ready.</li>
+				<li>It sends nothing without your tap.</li>
+			</ul>
+			<h2>What it is not</h2>
+			<ul>
+				<li>Not finished. Things will break. Tell us at hello@tugboat.bot.</li>
+				<li>Not on your computer. The machine is ours, so we could reach what's on it. We don't open it.</li>
+				<li>Not for bank passwords.</li>
+				<li>Not kept. After 7 days, or 3 days without opening it, the machine is deleted with everything on it.</li>
+			</ul>
+			<h2>What we keep</h2>
+			<ul>
+				<li>On your machine: what it reads, your chats and your list. Deleted with the machine.</li>
+				<li>With us: your first name, your email and what you write here, to run your week. Deleted 30 days after it.</li>
+				<li>Fly.io runs the machine. Claude, by Anthropic, gets the text each job needs and doesn't train on it.</li>
+			</ul>
+			<p class="small">More: <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p>
+		</details>
+	</section>
+
+	<!-- The same words for every address, known or new: the email says the rest. -->
+	<section class="screen" data-screen="sent" hidden>
+		<h1>Check your email.</h1>
+		<p class="lead">We sent a link to <b data-slot="email"></b>.</p>
+		<p class="soft">Not there in a minute? Look in Spam.</p>
+		<p class="note" data-if="note=code-unknown">We didn't recognise that invite code, so we left it out.</p>
+		<p class="note" data-if="note=code-closed">This invite has closed, so we left it out.</p>
+		<button class="plain" type="button" data-go="form">Wrong address? Try again</button>
+	</section>
+
+	<!-- No ask was kept and no email goes out: an invite code's seats used up, or (site) the free weeks for people
+	     without a code. -->
+	<section class="screen" data-screen="invite-full" hidden>
+		<h1 data-if="!site">This invite is full.</h1>
+		<h1 data-if="site">Every free week is taken right now.</h1>
+		<p class="lead">You can still join the early-access list.</p>
+		<a class="btn" href="../#join">Get early access</a>
+		<button class="plain" type="button" data-go="code" data-if="site">Have an invite code?</button>
+	</section>
+
+	<section class="screen" data-screen="checking" hidden>
+		<h1>One moment…</h1>
+	</section>
+
+	<section class="screen" data-screen="seated" hidden>
+		<h1 data-if="first">You're in, <span data-slot="first"></span>.</h1>
+		<h1 data-if="!first">You're in.</h1>
+		<p class="lead">We're setting up your Tugboat now. It takes a few minutes.</p>
+		<p class="soft">Keep this page open, or wait for our email.</p>
+		<button class="plain" type="button" data-ask="leave">Take me off the list</button>
+		<div class="ask" data-asking="leave" hidden>
+			<p>You lose your seat, and anything we've set up for you is deleted.</p>
+			<button class="btn" type="button" data-do="leave">Yes, take me off</button>
+			<button class="plain" type="button" data-cancel>Keep my seat</button>
+			<p class="err" data-err role="alert" hidden></p>
+		</div>
+	</section>
+
+	<!-- Seated, but the owner's PC has not checked in for a while: no promise of minutes. -->
+	<section class="screen" data-screen="quiet" hidden>
+		<h1 data-if="first">You're in, <span data-slot="first"></span>.</h1>
+		<h1 data-if="!first">You're in.</h1>
+		<p class="lead">Setting up is paused right now, so your link can take up to a day.</p>
+		<p class="soft">It comes by email. Nothing to do until then.</p>
+		<button class="plain" type="button" data-ask="leave">Take me off the list</button>
+		<div class="ask" data-asking="leave" hidden>
+			<p>You lose your seat, and anything we've set up for you is deleted.</p>
+			<button class="btn" type="button" data-do="leave">Yes, take me off</button>
+			<button class="plain" type="button" data-cancel>Keep my seat</button>
+			<p class="err" data-err role="alert" hidden></p>
+		</div>
+	</section>
+
+	<section class="screen" data-screen="ready" hidden>
+		<h1>Your Tugboat is ready.</h1>
+		<p class="lead" data-if="until">Free until <span data-slot="until"></span>.</p>
+		<a class="btn" data-if="link" data-href="link" href="#">Open it on this phone</a>
+		<p class="small" data-if="link">The link works once and connects the phone you open it on.</p>
+		<p class="lead" data-if="!link">We emailed you the link to open it. Look for "Your Tugboat is ready".</p>
+		<h2>To get started</h2>
+		<ol class="steps">
+			<li><span>Add it to your Home screen (iPhone: Share, then "Add to Home Screen"). Open it from the new icon and turn on notifications.</span></li>
+			<li><span>Connect Gmail under "Get set up". It asks for a Google "app password" and shows you how. Then it tells you when something needs you.</span></li>
+			<li><span>Ask it anything. Try "Find the email with my next flight", or send it a photo of a bill.</span></li>
+		</ol>
+		<p class="small">Please open it within 3 days. After that we give your seat to the next person.</p>
+		<button class="plain" type="button" data-ask="delete">Delete my Tugboat now</button>
+		<div class="ask" data-asking="delete" hidden>
+			<p>This deletes your Tugboat and everything on it. It can't be undone.</p>
+			<button class="btn" type="button" data-do="delete">Yes, delete it</button>
+			<button class="plain" type="button" data-cancel>Keep it</button>
+			<p class="err" data-err role="alert" hidden></p>
+		</div>
+	</section>
+
+	<section class="screen" data-screen="waiting" hidden>
+		<h1 data-if="numbered">You're number <span data-slot="n"></span> on the waiting list.</h1>
+		<h1 data-if="next">You're next.</h1>
+		<h1 data-if="unnumbered">You're on the waiting list.</h1>
+		<p class="lead">Only a few run at once. When a seat opens we set yours up and email you.</p>
+		<p class="note" data-if="note=code-full">The seats for this invite are taken right now.</p>
+		<button class="btn second" type="button" data-ask="leave">Take me off the list</button>
+		<div class="ask" data-asking="leave" hidden>
+			<p>You lose your place in line.</p>
+			<button class="btn" type="button" data-do="leave">Yes, take me off</button>
+			<button class="plain" type="button" data-cancel>Stay on the list</button>
+			<p class="err" data-err role="alert" hidden></p>
+		</div>
+	</section>
+
+	<section class="screen" data-screen="left" hidden>
+		<h1>You're off the list.</h1>
+		<p class="lead">We won't email you again.</p>
+	</section>
+
+	<section class="screen" data-screen="running" hidden>
+		<h1 data-if="until">Your Tugboat is running until <span data-slot="until"></span>.</h1>
+		<h1 data-if="!until">Your Tugboat is running.</h1>
+		<p class="lead">Open it from the icon on your Home screen.</p>
+		<button class="btn second" type="button" data-ask="delete">Delete my Tugboat now</button>
+		<div class="ask" data-asking="delete" hidden>
+			<p>This deletes your Tugboat and everything on it. It can't be undone.</p>
+			<button class="btn" type="button" data-do="delete">Yes, delete it</button>
+			<button class="plain" type="button" data-cancel>Keep it</button>
+			<p class="err" data-err role="alert" hidden></p>
+		</div>
+	</section>
+
+	<!-- Deleting is done by the owner's PC at its next round; the server holds the mark until then. -->
+	<section class="screen" data-screen="deleting" hidden>
+		<h1>We're deleting your Tugboat.</h1>
+		<p class="lead">You'll get an email when it's done.</p>
+	</section>
+
+	<section class="screen" data-screen="ended" hidden>
+		<h1 data-if="reason=week">Your free week has ended and your Tugboat is deleted.</h1>
+		<h1 data-if="!reason=week">Your Tugboat is deleted.</h1>
+		<p class="lead" data-if="reason=unopened">It wasn't opened in 3 days, so the seat went to the next person.</p>
+		<p class="lead" data-if="reason=asked">You asked us to delete it.</p>
+		<p class="lead" data-if="reason=owner">We ended it early.</p>
+		<a class="btn" href="../#join">Keep me posted</a>
+		<p class="small">One email when it's ready. Your address isn't shared or used for anything else.</p>
+	</section>
+
+	<section class="screen" data-screen="expired" hidden>
+		<h1>This link has expired.</h1>
+		<p class="lead">Links work for 3 days. Ask again and we'll send a new one.</p>
+		<button class="btn" type="button" data-go="form">Ask again</button>
+	</section>
+
+	<section class="screen" data-screen="bad" hidden>
+		<h1>This link doesn't work.</h1>
+		<p class="lead">It may have been cut short when it was copied. Ask again and we'll send a new one.</p>
+		<button class="btn" type="button" data-go="form">Ask again</button>
+	</section>
+
+	<section class="screen" data-screen="down" hidden>
+		<h1>We couldn't reach our server.</h1>
+		<p class="lead">Please try again in a minute.</p>
+		<button class="btn" type="button" data-retry>Try again</button>
+	</section>
+
+	<!-- The owner's Remove link (from his "joined" mail): one button, nothing else asked. Once the page is in front it
+	     looks up whom the link names (a look changes nothing); only the button removes. -->
+	<section class="screen" data-screen="owner" hidden>
+		<h1>Remove from the preview</h1>
+		<p class="lead" data-if="first">This is <b data-slot="first"></b>'s free week<span data-if="machine">, on the machine <span data-slot="machine"></span></span>.</p>
+		<p class="note" data-if="leaving">It's already being removed. Your PC does it at its next round.</p>
+		<p class="note" data-if="gone">Their week has already ended.</p>
+		<p class="lead">Their Tugboat is deleted with everything on it, they get our "Your Tugboat is deleted" email, and the seat goes to the next person.</p>
+		<button class="btn" type="button" data-do="remove">Remove this person</button>
+		<p class="err" data-err role="alert" hidden></p>
+	</section>
+
+	<section class="screen" data-screen="owner-done" hidden>
+		<h1>Removed.</h1>
+		<p class="lead">Your PC deletes their Tugboat at its next round: within a few minutes while it's on.</p>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<p><a href="../">tugboat.bot</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:hello@tugboat.bot">hello@tugboat.bot</a></p>
+	</div>
+</footer>
+
+<script id="try-script">
+// The sign-up server (installer/signup-server.ts), for example 'https://<its app>.fly.dev'. Empty: the page shows
+// "Sign-ups are paused" and makes no request at all, whatever the address holds.
+const SIGNUP_URL = 'https://tugboat-signup.fly.dev'
+// Cloudflare Turnstile's public site key. Empty: no bot check runs here; the server checks one only when its own
+// secret is set, so the two are switched on together.
+const TURNSTILE_SITE_KEY = ''
+const POLL_MS = 10000 // while a Tugboat is being set up, /v1/me is asked this often, only while the page is in front
+const POLL_FAILS = 3 // and only this many failed looks in a row show "We couldn't reach our server" (a phone loses signal)
+
+// logic:start. Plain functions with no page access: installer/test/try-page.test.ts runs this part on its own.
+const Logic = (() => {
+	const obj = v => (v && typeof v === 'object' ? v : {})
+	const text = v => (typeof v === 'string' ? v : '')
+	// A token is the leading run of base64url letters: whatever a mail app adds after it (a dot, a tracking word) is ignored.
+	const token = v => (/^[A-Za-z0-9_-]{16,200}/.exec(text(v)) || [''])[0]
+	const cleanFirst = v => text(v).trim()
+	// One word of letters (a dash inside is fine), 20 at most: a name the machine maker also takes, and no room for a
+	// message such as "Visit evil.example" to ride along in a mail.
+	const firstOk = v => /^\p{L}[\p{L}\p{M}-]{0,19}$/u.test(cleanFirst(v))
+	const cleanEmail = v => text(v).trim()
+	const emailOk = v => { const e = cleanEmail(v); return e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) }
+	const cleanCode = v => { const c = text(v).trim().toLowerCase(); return /^[a-z0-9-]{1,40}$/.test(c) ? c : '' }
+	const cleanWhy = v => text(v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, 200)
+	// Only a link to a machine at Fly is ever put behind the Open button; anything else (a javascript: address) is not.
+	const safeLink = v => (/^https:\/\/[a-z0-9-]+\.fly\.dev\/[^\s"'<>]*$/i.test(text(v)) ? text(v) : '')
+	// "Wed, Dec 16", in New York time: the time zone every trial machine is made with and the mails use
+	// (installer/signup/mails.ts), so the page and the mails always name the same day. Takes ms, seconds or an ISO date.
+	const dateText = v => {
+		if (typeof v !== 'number' && typeof v !== 'string') return ''
+		if (v === '') return ''
+		const d = new Date(typeof v === 'number' && v < 1e12 ? v * 1000 : v)
+		return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' })
+	}
+
+	// What this address asks for. #c= is the person's handle (in every mail), #o= the owner's Remove link (in his
+	// "joined" mail), ?code= an invite code. `kept` is this tab's handle after its # was cleared from the address bar.
+	const start = (href, signupUrl, kept) => {
+		if (!signupUrl) return { screen: 'paused' }
+		const u = new URL(href)
+		const h = new URLSearchParams(u.hash.replace(/^#/, ''))
+		if (h.has('o')) { const o = token(h.get('o')); return o ? { screen: 'owner', o } : { screen: 'bad' } }
+		if (h.has('c')) { const c = token(h.get('c')); return c ? { screen: 'checking', c } : { screen: 'bad' } }
+		if (token(kept)) return { screen: 'checking', c: token(kept) }
+		return { screen: 'form', code: cleanCode(u.searchParams.get('code')) }
+	}
+
+	// GET /v1/form[?code=] -> {t, open, full, note?}. A missing `open` counts as open: only the server's own "false" pauses
+	// the form. `taken`: the note says this code (or, with no code, the free weeks for everyone) is used up, so an ask
+	// would keep and mail nothing; the page says so before anything is typed.
+	const formView = (status, a) => {
+		a = obj(a)
+		if (status !== 200) return { ok: false, t: '', open: true, full: false, taken: false, site: false }
+		return { ok: true, t: text(a.t), open: a.open !== false, full: a.full === true, taken: a.note === 'code-full' || a.note === 'site-full', site: a.note === 'site-full' }
+	}
+
+	// POST /v1/ask. 200 {ok: true} is the same "check your email" for every address; only the invite code's note varies.
+	// 200 {ok: false} means nothing was kept and no mail goes out, so it never says "check your email": the sign-ups
+	// closed (note "closed") or the seats are used up ("code-full" for an invite code, "site-full" with none).
+	const ASK_ERRORS = ['email', 'first', 'everyday', 'check', 'hour', 'tomorrow']
+	const askView = (status, a) => {
+		a = obj(a)
+		const word = text(a.error) || text(a.reason)
+		if (status === 200) {
+			if (a.ok === false && a.note === 'closed') return { screen: 'paused' }
+			if (a.ok === false || a.note === 'code-full' || a.note === 'site-full') return { screen: 'invite-full', site: a.note === 'site-full' }
+			return { screen: 'sent', note: a.note === 'code-unknown' || a.note === 'code-closed' ? a.note : '' }
+		}
+		// 429 "busy": this invite's share of the day's emails is used up (the same for every address): tomorrow, not an hour.
+		if (status === 429) return { error: word === 'busy' || word === 'tomorrow' ? 'tomorrow' : 'hour' }
+		if (status === 400 && ASK_ERRORS.includes(word)) return { error: word }
+		return { error: 'again' }
+	}
+	const errorField = e => (e === 'first' ? 'first' : e === 'email' || e === 'everyday' ? 'email' : 'form')
+
+	// POST /v1/me -> the screen. An answer the page does not know shows "couldn't reach", never a wrong promise.
+	const GONE = ['ended', 'removed', 'left']
+	const meView = (status, a) => {
+		a = obj(a)
+		let state = text(a.state) || text(a.error)
+		if (status === 410) state = 'expired'
+		if (status === 404) state = 'bad'
+		if (status !== 200 && state !== 'expired' && state !== 'bad') return { screen: 'down' }
+		// The server keeps the state (making, ready, opened) until the PC has removed the machine, and marks it `leaving`.
+		if ((a.leaving === true || a.delete_asked === true) && !GONE.includes(state)) return { screen: 'deleting' }
+		const first = cleanFirst(a.first)
+		const until = dateText(a.until)
+		switch (state) {
+			// pc: "quiet" when the owner's PC has not looked in for a while: no promise of minutes then.
+			case 'seated': case 'making': return { screen: a.pc === 'quiet' || a.pc_quiet === true ? 'quiet' : 'seated', first, poll: true }
+			case 'ready': return { screen: 'ready', until, link: safeLink(a.link) }
+			case 'opened': return { screen: 'running', until }
+			case 'delete_asked': return { screen: 'deleting' }
+			case 'waiting': {
+				// n: the place in line, counted from 1 (1 is "You're next").
+				const at = v => (Number.isInteger(v) && v > 0 ? v : 0)
+				const n = at(a.n) || at(a.place) || (Number.isInteger(a.ahead) && a.ahead >= 0 ? a.ahead + 1 : 0)
+				return { screen: 'waiting', n: n ? String(n) : '', numbered: n > 1, next: n === 1, unnumbered: !n, note: a.note === 'code-full' ? 'code-full' : '' }
+			}
+			case 'left': return { screen: 'left' }
+			case 'ended': return { screen: 'ended', reason: 'week' }
+			case 'removed': return { screen: 'ended', reason: ['unopened', 'asked', 'owner', 'week'].includes(a.reason) ? a.reason : '' }
+			case 'expired': return { screen: 'expired' }
+			case 'bad': return { screen: 'bad' }
+			default: return { screen: 'down' }
+		}
+	}
+
+	// POST /v1/owner {o, remove: true}: the owner's Remove. The server answers 200 for a token it does not know too, with
+	// state "bad", so "Removed." shows only for an answer that names the person's state.
+	const ownerView = (status, a) => {
+		const state = text(obj(a).state)
+		if (status === 200 && state && state !== 'bad') return { screen: 'owner-done' }
+		return { error: (status === 200 && state === 'bad') || status === 404 || status === 410 ? 'owner-gone' : 'again' }
+	}
+
+	// POST /v1/owner {o} without remove: whom his Remove link names, so the screen can say it. Changes nothing at the
+	// server. No answer: the screen stays as it is (the button works all the same).
+	const ownerLook = (status, a) => {
+		a = obj(a)
+		const state = text(a.state)
+		if (status !== 200 || !state) return {}
+		if (state === 'bad') return { bad: true }
+		const machine = text(a.machine)
+		return { first: cleanFirst(a.first), machine: /^[a-z]+-[a-z]+$/.test(machine) ? machine : '', leaving: a.leaving === true && !GONE.includes(state), gone: GONE.includes(state) }
+	}
+
+	return { token, cleanFirst, firstOk, cleanEmail, emailOk, cleanCode, cleanWhy, safeLink, dateText, start, formView, askView, errorField, meView, ownerView, ownerLook }
+})()
+// logic:end
+
+;(() => {
+	const WORDS = {
+		email: "That email address doesn't look right.",
+		first: 'Just your first name, in letters.',
+		everyday: 'Please use your everyday email address.',
+		check: "We couldn't check that you're a person. Please try again.",
+		hour: 'Too many tries from here. Please try again in an hour.',
+		tomorrow: "We've sent all the emails we can for today. Please try again tomorrow.",
+		again: "That didn't go through. Please try again in a minute.",
+		'owner-gone': "This link doesn't work any more. The person may already be gone.",
+		sending: 'Sending…',
+	}
+	const KEEP = 'tb-try-c' // this tab's handle, so a reload still shows the status once the # is gone
+	const $ = (sel, root = document) => root.querySelector(sel)
+	const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel))
+	const pause = ms => new Promise(done => setTimeout(done, ms))
+
+	// Showing a state: one section, its slots filled with textContent (never as markup: a first name is a stranger's
+	// text), its lines picked by data-if ("key", "!key", "key=value", "!key=value").
+	let shown = ''
+	let lastView = ''
+	const holds = (cond, d) => {
+		const not = cond.startsWith('!')
+		const [k, v] = (not ? cond.slice(1) : cond).split('=')
+		const yes = v === undefined ? Boolean(d[k]) : String(d[k] ?? '') === v
+		return not ? !yes : yes
+	}
+	const show = (name, d = {}) => {
+		lastView = JSON.stringify([name, d])
+		const moved = name !== shown
+		shown = name
+		for (const s of $$('[data-screen]')) {
+			s.hidden = s.dataset.screen !== name
+			if (s.hidden) continue
+			for (const el of $$('[data-if]', s)) el.hidden = !holds(el.dataset.if, d)
+			for (const el of $$('[data-slot]', s)) el.textContent = d[el.dataset.slot] ?? ''
+			for (const el of $$('[data-href]', s)) el.href = d[el.dataset.href] || '#'
+			for (const el of $$('[data-asking]', s)) el.hidden = true
+			for (const el of $$('[data-ask]', s)) el.hidden = false
+			for (const el of $$('[data-err]', s)) { el.hidden = true; el.textContent = '' }
+		}
+		if (moved) window.scrollTo(0, 0)
+	}
+	// Polling shows the same answer again and again: only a change is drawn, so a screen reader is not repeated.
+	const render = v => { if (JSON.stringify([v.screen, v]) !== lastView) show(v.screen, v) }
+	const say = (el, word) => { if (el) { el.textContent = WORDS[word] || WORDS.again; el.hidden = false } }
+
+	// The server. Every POST is a "simple" request (text/plain with JSON inside), so the browser sends no preflight.
+	const call = async (path, body) => {
+		if (!SIGNUP_URL && !window.TRY_DEMO) return { status: 0, a: {} } // no address: never a request
+		const init = body === undefined ? { cache: 'no-store' }
+			: { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body), cache: 'no-store' }
+		let r
+		try { r = await fetch(SIGNUP_URL + path, init) } catch { return { status: 0, a: {} } }
+		let a = {}
+		try { a = await r.json() } catch {}
+		return { status: r.status, a }
+	}
+
+	// A link is used only once this page is in front: a mail scanner or a link preview that loads it out of sight
+	// confirms nothing (as the machine's own pair page does, app/public-port.ts).
+	const visible = () => document.visibilityState === 'visible' ? Promise.resolve() : new Promise(done => {
+		const look = () => { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', look); done() } }
+		document.addEventListener('visibilitychange', look)
+	})
+	const clearHash = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search) }
+	const keep = c => { try { sessionStorage.setItem(KEEP, c) } catch {} }
+	const forget = () => { handle = ''; try { sessionStorage.removeItem(KEEP) } catch {} }
+
+	// The person's status. The first call confirms the address; later calls only show.
+	let handle = ''
+	let timer = 0
+	let polling = false // the screen shown asks again by itself (seated, quiet)
+	let fails = 0 // failed looks in a row while polling
+	const again = () => { timer = setTimeout(async () => { await visible(); me() }, POLL_MS) }
+	const showMe = v => {
+		// The # leaves the address bar once the server has answered: a reload after a lost signal still holds it.
+		if (v.screen !== 'down') clearHash()
+		if (v.screen === 'expired' || v.screen === 'bad') forget()
+		render(v)
+		polling = Boolean(v.poll)
+		if (polling) again()
+	}
+	const me = async () => {
+		clearTimeout(timer)
+		const r = await call('/v1/me', { c: handle })
+		const v = Logic.meView(r.status, r.a)
+		// While it is being set up, a failed look keeps the screen and asks again; only POLL_FAILS in a row say so.
+		if (v.screen === 'down' && polling && ++fails < POLL_FAILS) return again()
+		fails = 0
+		showMe(v)
+	}
+
+	// The form. The time token comes from /v1/form; the server drops an ask sent under 3 s after it, or over 2 hours
+	// after, without a word, so the page waits out the first and fetches a fresh token for the second.
+	let form = { t: '', at: 0, full: false, taken: false, site: false }
+	let urlCode = ''
+	const showForm = () => show('form', { full: form.full, code: urlCode })
+	const loadForm = async () => {
+		// The invite link's code goes along, so the server can say at once that its seats are used up.
+		const r = await call('/v1/form' + (urlCode ? `?code=${encodeURIComponent(urlCode)}` : ''))
+		const f = Logic.formView(r.status, r.a)
+		if (!f.ok) return false
+		if (!f.open) { show('paused'); return false }
+		const changed = f.full !== form.full
+		form = { t: f.t, at: Date.now(), full: f.full, taken: f.taken, site: f.site }
+		if (changed && shown === 'form') showForm()
+		return true
+	}
+
+	// The bot check, only with a site key: its script loads at the first touch of the form, never for a passer-by.
+	let checkToken = ''
+	let checkWidget = null
+	let checkStarted = false
+	const startCheck = () => {
+		if (!TURNSTILE_SITE_KEY || checkStarted) return
+		checkStarted = true
+		window.tbCheckReady = () => {
+			try {
+				checkWidget = window.turnstile.render('#check', { sitekey: TURNSTILE_SITE_KEY, appearance: 'interaction-only',
+					callback: t => { checkToken = t }, 'expired-callback': () => { checkToken = '' }, 'error-callback': () => { checkToken = '' } })
+			} catch {}
+		}
+		const s = document.createElement('script')
+		s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tbCheckReady'
+		s.async = true
+		document.head.append(s)
+	}
+	const waitForCheck = async () => {
+		if (!TURNSTILE_SITE_KEY) return ''
+		startCheck()
+		for (let i = 0; i < 40 && !checkToken; i++) await pause(250) // up to 10 s; without a token the server says "check"
+		return checkToken
+	}
+	const resetCheck = () => { checkToken = ''; try { if (checkWidget !== null) window.turnstile.reset(checkWidget) } catch {} }
+
+	const fieldError = (field, word) => say($(`[data-err="${field}"]`), word)
+	const clearErrors = () => { for (const el of $$('[data-screen=form] [data-err]')) { el.hidden = true; el.textContent = '' } }
+
+	const askForm = $('#ask')
+	const send = $('#send')
+	const sendLabel = send.textContent
+	let busy = false
+	askForm.addEventListener('focusin', startCheck)
+	askForm.addEventListener('submit', async e => {
+		e.preventDefault()
+		if (busy) return
+		clearErrors()
+		const first = Logic.cleanFirst(askForm.first.value)
+		const email = Logic.cleanEmail(askForm.email.value)
+		if (!Logic.firstOk(first)) return fieldError('first', 'first')
+		if (!Logic.emailOk(email)) return fieldError('email', 'email')
+		// A robot that fills the hidden field is told the same as a person, and nothing is sent.
+		if (askForm.website.value) return show('sent', { email })
+		busy = true
+		send.disabled = true
+		send.textContent = WORDS.sending
+		try {
+			if (!form.t || Date.now() - form.at > 90 * 60e3) await loadForm()
+			if (shown !== 'form') return
+			if (!form.t) return fieldError('form', 'again')
+			const wait = form.at + 3500 - Date.now()
+			if (wait > 0) await pause(wait)
+			const ts = await waitForCheck()
+			const typed = askForm.code.value.trim()
+			const code = urlCode || Logic.cleanCode(typed)
+			const r = await call('/v1/ask', { email, first, why: Logic.cleanWhy(askForm.why.value), code, t: form.t, ts, website: '' })
+			resetCheck()
+			const v = Logic.askView(r.status, r.a)
+			if (v.error) return fieldError(Logic.errorField(v.error), v.error)
+			if (v.screen !== 'sent') return show(v.screen, v) // paused, or the seats used up: no email is coming
+			// A typed code the page could not even send counts as one the server did not know.
+			const note = v.note || (typed && !code ? 'code-unknown' : '')
+			show(v.screen, { email, note })
+		} finally {
+			busy = false
+			send.disabled = false
+			send.textContent = sendLabel
+		}
+	})
+	$('#has-code').addEventListener('click', e => {
+		e.currentTarget.hidden = true
+		$('#code-field').hidden = false
+		$('#code').focus()
+	})
+
+	// Leaving the list, deleting, and the owner's Remove: a button press, never a page load, so no scanner can do it.
+	let owner = ''
+	const leave = async b => {
+		b.disabled = true
+		const r = await call('/v1/leave', { c: handle })
+		b.disabled = false
+		if (r.status === 200 && !r.a.state) return me()
+		const v = Logic.meView(r.status, r.a)
+		if (v.screen === 'down') return say($('[data-err]', b.closest('.ask')), 'again')
+		clearTimeout(timer)
+		showMe(v)
+	}
+	const remove = async b => {
+		b.disabled = true
+		const r = await call('/v1/owner', { o: owner, remove: true }) // without remove: true the server only looks
+		b.disabled = false
+		const v = Logic.ownerView(r.status, r.a)
+		if (v.error) return say($('[data-err]', b.closest('.screen')), v.error)
+		clearHash()
+		show('owner-done')
+	}
+	document.addEventListener('click', e => {
+		const b = e.target.closest && e.target.closest('button')
+		if (!b) return
+		const screen = b.closest('[data-screen]')
+		if (b.dataset.ask) {
+			b.hidden = true
+			const ask = $(`[data-asking="${b.dataset.ask}"]`, screen)
+			ask.hidden = false
+			$('.btn', ask).focus()
+		} else if (b.hasAttribute('data-cancel')) {
+			const ask = b.closest('.ask')
+			ask.hidden = true
+			$(`[data-ask="${ask.dataset.asking}"]`, screen).hidden = false
+		} else if (b.dataset.do === 'leave' || b.dataset.do === 'delete') leave(b)
+		else if (b.dataset.do === 'remove') remove(b)
+		else if (b.dataset.go === 'form' || b.dataset.go === 'code') {
+			if (screen.dataset.screen !== 'sent') { forget(); clearHash() }
+			showForm()
+			// "Every free week is taken" still lets a person with an invite code type it in.
+			if (b.dataset.go === 'code') { $('#has-code').hidden = true; $('#code-field').hidden = false; $('#code').focus() }
+			if (!form.t) loadForm()
+		} else if (b.hasAttribute('data-retry')) { show('checking'); me() }
+	})
+
+	const boot = async () => {
+		clearTimeout(timer)
+		polling = false
+		fails = 0
+		let kept = ''
+		try { kept = sessionStorage.getItem(KEEP) || '' } catch {}
+		const s = Logic.start(location.href, SIGNUP_URL, kept)
+		if (s.screen === 'paused') return show('paused')
+		if (s.screen === 'bad') return show('bad')
+		if (s.screen === 'owner') {
+			owner = s.o
+			show('owner')
+			// Whom it removes, once the page is in front (a look changes nothing); the button works before the answer too.
+			await visible()
+			const r = await call('/v1/owner', { o: owner })
+			const look = Logic.ownerLook(r.status, r.a)
+			if (shown !== 'owner' || owner !== s.o) return
+			show('owner', look)
+			if (look.bad) say($('[data-screen=owner] [data-err]'), 'owner-gone')
+			return
+		}
+		if (s.screen === 'checking') {
+			handle = s.c
+			keep(handle)
+			show('checking')
+			await visible()
+			return me()
+		}
+		urlCode = s.code
+		showForm()
+		await loadForm()
+		// The seats for this code (or for everyone without one) are used up: said before anything is typed.
+		if (shown === 'form' && !busy && form.taken) show('invite-full', { site: form.site })
+	}
+
+	window.TryPage = { show, fieldError, say, Logic } // demo.html draws each state through these
+	if (!window.TRY_DEMO) {
+		// A confirm or Remove link pasted into this open tab changes only the part after #: the browser does not load the
+		// page again, so it starts over here. The page's own clearing of the # (replaceState) fires nothing.
+		window.addEventListener('hashchange', () => { if (location.hash) boot() })
+		boot()
+	}
+})()
+</script>
+</body>
+</html>
