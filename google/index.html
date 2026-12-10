@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Back to your assistant</title>
+<style>
+  html { color-scheme: light dark; background: #f6f5f2; }
+  body { margin: 0 auto; max-width: 560px; padding: 28px 16px; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c1c1a; }
+  @media (prefers-color-scheme: dark) { html { background: #131416; } body { color: #ecebe6; } }
+</style>
+</head>
+<body>
+<!-- Connect Google's relay (row 381; README.md beside this file). Google sends the browser here with ?code=…&state=…; the
+     state ends with the friend's server's own name ("<random>.<name>.<tailnet>.ts.net"). Only a name that ends with
+     ALLOWED_SUFFIX is a place to go: then the browser goes on to https://<that name>/google/back with the same code, state
+     and error, and nothing else. Anything else: one plain line, and nothing goes anywhere. Nothing is kept or sent by this
+     page itself. -->
+<p id="line">Taking you back to your assistant…</p>
+<script>
+'use strict'
+// Fly machines only: each one is <app>.fly.dev (new-friend.ts GOOGLE_RELAY points here).
+const ALLOWED_SUFFIX = '.fly.dev'
+;(() => {
+  const say = text => { document.getElementById('line').textContent = text }
+  const q = new URLSearchParams(location.search)
+  const state = q.get('state') || ''
+  const dot = state.indexOf('.')
+  const host = dot > 0 ? state.slice(dot + 1).toLowerCase() : ''
+  const name = host.endsWith(ALLOWED_SUFFIX) ? host.slice(0, host.length - ALLOWED_SUFFIX.length) : ''
+  // One label before the tailnet (a server's own name), and the state's random part as the server makes it.
+  const fits = /^\.[a-z0-9-]+(\.[a-z0-9-]+)*$/.test(ALLOWED_SUFFIX) && /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(name) && /^[A-Za-z0-9_-]{43}$/.test(state.slice(0, dot))
+  if (!fits) { say('This page only sends you back to your assistant, and this link is not for one. Nothing was sent anywhere.'); return }
+  const out = new URLSearchParams()
+  for (const k of ['code', 'state', 'error']) { const v = q.get(k); if (v !== null) out.set(k, v) }
+  location.replace('https://' + host + '/google/back?' + out.toString())
+})()
+</script>
+</body>
+</html>
