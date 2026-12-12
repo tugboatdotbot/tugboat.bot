@@ -6,6 +6,19 @@
 <meta name="robots" content="noindex">
 <title>Try Tugboat free for a week</title>
 <meta name="description" content="Your own AI assistant on a private machine, free for a week. No card, nothing to install.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tugboat">
+<meta property="og:url" content="https://tugboat.bot/try/">
+<meta property="og:title" content="Try Tugboat free for a week">
+<meta property="og:description" content="Your own AI assistant on a private machine, free for a week. No card, nothing to install.">
+<meta property="og:image" content="https://tugboat.bot/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Tugboat logo, a winking tugboat robot, and the words: Tugboat does the work. You press Send.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Try Tugboat free for a week">
+<meta name="twitter:description" content="Your own AI assistant on a private machine, free for a week. No card, nothing to install.">
+<meta name="twitter:image" content="https://tugboat.bot/og.png">
 <meta name="theme-color" content="#f6f3ec">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -111,8 +124,15 @@ footer a { color: var(--soft); }
 <main class="wrap" aria-live="polite">
 	<!-- Every line a person reads is PROPOSED until the owner has seen it (v2/briefs/preview/try-page.notes.md). -->
 
+	<!-- The first heading is also a fallback for link previews. Only the signup service knows whether signups are open. -->
+	<section class="screen" data-screen="loading">
+		<h1>Try Tugboat free for a week</h1>
+		<p class="lead">Your own AI assistant on a private machine. No card, nothing to install.</p>
+		<noscript><a class="btn" href="../#join">Get early access</a></noscript>
+	</section>
+
 	<!-- No server address, or the stop switch is on: today's early-access list. -->
-	<section class="screen" data-screen="paused">
+	<section class="screen" data-screen="paused" hidden>
 		<h1>Sign-ups are paused for now.</h1>
 		<p class="lead">Join the early-access list instead: one email when it's ready. Your address isn't shared or used for anything else.</p>
 		<a class="btn" href="../#join">Get early access</a>
@@ -702,6 +722,41 @@ const Logic = (() => {
 		} else if (b.hasAttribute('data-retry')) { show('checking'); me() }
 	})
 
+	// Same visit sheet and two-second interaction rule as the homepage, without a visitor ID.
+	// Never pass along the URL, invite code, referrer, hash, form values or anything from a status screen.
+	const watchVisit = () => {
+		const page = new URL(location.href)
+		const nav = window.navigator
+		if (window.TRY_DEMO || page.origin !== 'https://tugboat.bot' || !/^\/try\/(?:index\.html)?$/.test(page.pathname) || page.hash) return
+		if (!nav || nav.webdriver || /bot|crawl|spider|slurp|inspectiontool|lighthouse|headless|preview/i.test(nav.userAgent)) return
+		const tag = (page.searchParams.get('utm_source') || '').toLowerCase()
+		const campaign = urlCode.split('-')[0]
+		const source = ['facebook', 'waitlist', 'linkedin', 'reddit', 'qa'].includes(tag) ? tag
+			: campaign === 'alphaandbetausers' ? 'reddit'
+			: ['friends', 'linkedin', 'facebook', 'waitlist'].includes(campaign) ? campaign
+			: urlCode || tag ? 'other' : 'direct'
+		const start = Date.now()
+		const events = ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown']
+		const count = async () => {
+			if (shown !== 'form' || document.visibilityState !== 'visible' || location.hash) return
+			try {
+				const data = new FormData()
+				data.append('entry.1834262139', '/try/')
+				data.append('entry.1310039105', source)
+				data.append('entry.1872699160', 'anonymous')
+				data.append('entry.765420817', matchMedia('(max-width: 760px)').matches ? 'phone' : 'computer')
+				await fetch('https://docs.google.com/forms/d/e/1FAIpQLSfNrJhDmcocQgchXlww7f_4qbJp6adWWpwGg-5LMCxfqk2dkA/formResponse',
+					{ method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', body: data, keepalive: true })
+			} catch {} // Counting must never interrupt signup.
+		}
+		const touched = () => {
+			if (shown !== 'form' || document.visibilityState !== 'visible') return
+			for (const e of events) removeEventListener(e, touched, true)
+			setTimeout(count, Math.max(0, 2000 - (Date.now() - start)))
+		}
+		for (const e of events) addEventListener(e, touched, { capture: true, passive: true })
+	}
+
 	const boot = async () => {
 		clearTimeout(timer)
 		polling = false
@@ -732,6 +787,7 @@ const Logic = (() => {
 		}
 		urlCode = s.code
 		showForm()
+		watchVisit()
 		await loadForm()
 		// The seats for this code (or for everyone without one) are used up: said before anything is typed.
 		if (shown === 'form' && !busy && form.taken) show('invite-full', { site: form.site })
