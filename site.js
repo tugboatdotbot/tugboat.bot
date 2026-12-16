@@ -23,10 +23,7 @@ if (isFile) {
   for (const link of document.querySelectorAll("a[href]")) {
     const href = link.getAttribute("href");
     if (link.protocol !== "file:" || href.startsWith("#")) continue;
-    if (href === "../try/") {
-      link.href = "../try/demo.html#form";
-      link.firstChild.textContent = "Preview the free week form ";
-    } else if (/^(\.\.\/)?guide\//.test(href)) {
+    if (/^(\.\.\/)?guide\//.test(href)) {
       link.href = "https://tugboat.bot/" + href.replace(/^\.\.\//,"");
     } else if (link.pathname.endsWith("/")) {
       link.pathname += "index.html";
