@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugboat Hub | A shared kitchen wall screen</title>
+<meta name="description" content="Put your household calendar, shopping list and tasks on one kitchen screen. Walk through a shared task or run Tugboat Hub’s sample home on your computer.">
+<link rel="canonical" href="https://tugboat.bot/hub/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tugboat">
+<meta property="og:title" content="Tugboat Hub | A shared kitchen wall screen">
+<meta property="og:description" content="See how one task moves from the kitchen wall to a sample phone and back.">
+<meta property="og:url" content="https://tugboat.bot/hub/">
+<meta property="og:image" content="https://tugboat.bot/hub/01-wall.jpg">
+<meta property="og:image:alt" content="Hub’s sample kitchen screen with the time and weather over a sunlit meadow.">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="hub.css">
+<script defer src="hub.js"></script>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="https://tugboat.bot/" aria-label="Tugboat home"><img src="../favicon.svg" alt="" width="42" height="42">Tugboat<span>Hub</span></a>
+    <a class="wide" href="#tour">How it works</a>
+    <a class="wide" href="https://github.com/tugboatdotbot/hub">GitHub <span aria-hidden="true">↗</span></a>
+    <a class="button" href="#sample">Try the sample</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Your home,<br><em>at a glance.</em></h1>
+      <p>Tugboat Hub puts your calendar, shopping list and shared tasks on one kitchen wall screen. Everyone can see what’s next and what’s already done.</p>
+      <a class="button" href="#tour">Walk through a task <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="devices">
+      <img class="wall" src="01-wall.jpg" width="1920" height="1440" fetchpriority="high" alt="Hub on the kitchen wall shows the time, weather and shortcuts over a sunlit meadow.">
+      <img class="phone" src="04-phone.jpg" width="780" height="1688" alt="The sample phone shows Pack the green towel and an I’ll do it button.">
+      <figcaption>Kitchen wall and sample phone in the browser</figcaption>
+    </figure>
+  </section>
+
+  <section id="tour" class="tour" aria-labelledby="story">
+    <div class="wrap">
+      <div class="intro">
+        <p class="kicker">Sample walkthrough</p>
+        <h2 id="story">Who’s packing the green towel?</h2>
+      </div>
+
+      <div class="scene">
+        <div class="copy">
+          <h3>1. On the kitchen wall</h3>
+          <p>It’s almost time to leave for swim practice. Open <b>Today → Shared tasks</b>. Two jobs are open, including <b>Pack the green towel</b>.</p>
+        </div>
+        <div class="shot">
+          <img src="03-tasks.jpg" width="1232" height="1048" alt="The wall lists Pack the green towel and Water the kitchen herbs.">
+        </div>
+      </div>
+      <div class="scene">
+        <div class="copy">
+          <h3>2. On Lee’s sample phone</h3>
+          <p>Choose <b>Try Lee’s phone</b> to switch views in the same browser. Lee can take the towel by tapping <b>I’ll do it</b> beside the task.</p>
+        </div>
+        <div class="shot portrait">
+          <img src="04-phone.jpg" width="780" height="1688" alt="The sample phone offers I’ll do it beside the towel task.">
+        </div>
+      </div>
+      <div class="scene">
+        <div class="copy">
+          <h3>3. Lee packs the towel</h3>
+          <p>The phone says <b>You took this</b>. Once the towel’s in the swim bag, Lee taps <b>Done</b>.</p>
+        </div>
+        <div class="shot portrait">
+          <img src="05-claimed.jpg" width="780" height="1688" alt="The claimed task has Release and Done buttons.">
+        </div>
+      </div>
+      <div class="scene">
+        <div class="copy">
+          <h3>4. Back on the wall</h3>
+          <p>Choose <b>Household screen → Today → Shared tasks</b>. Expand <b>Recently finished</b> and there’s the towel. Only the herbs still need water.</p>
+        </div>
+        <div class="shot result">
+          <img src="07-finished.jpg" width="1232" height="1048" alt="Pack the green towel appears under Recently finished. Water the kitchen herbs is still open.">
+        </div>
+      </div>
+      <div class="controls" hidden>
+        <div class="progress" aria-label="Walkthrough steps" role="group"></div>
+        <div class="actions">
+          <button class="back" type="button" aria-label="Previous step">←</button>
+          <button class="button advance" type="button"></button>
+          <a class="button run" href="#sample" hidden>Try the sample ↓</a>
+        </div>
+      </div>
+      <p class="sr" role="status"></p>
+    </div>
+  </section>
+
+  <section class="wrap sample" id="sample" aria-labelledby="try">
+    <div>
+      <p class="kicker">Source preview</p>
+      <h2 id="try">Try the sample home</h2>
+      <p>Run a fictional household on your computer. The wall and Lee’s sample phone both open in your browser.</p>
+      <p>You don’t need an account, an API key or the personal Tugboat assistant. The sample resets on restart.</p>
+    </div>
+    <div>
+      <ol>
+        <li>Use <a href="https://nodejs.org/en/download">Node.js 24 or 26 LTS</a>. Get the <a href="https://github.com/tugboatdotbot/hub/archive/refs/heads/main.zip">Hub source ZIP</a> and extract it.</li>
+        <li>Open a terminal in the <b>hub-main</b> folder and run
+          <div class="command"><code>node tools/home.mjs --demo</code><button type="button" hidden>Copy</button></div>
+        </li>
+        <li>Open the address the terminal prints. Choose <b>Today → Shared tasks → Try Lee’s phone</b>.</li>
+      </ol>
+      <p class="note">Keep the terminal open. Press <kbd>Ctrl+C</kbd> there to stop Hub.</p>
+      <a class="more" href="https://github.com/tugboatdotbot/hub#try-the-sample-home">Full instructions on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><a href="https://tugboat.bot/">Tugboat</a><a href="https://github.com/tugboatdotbot/hub">Hub source</a><a href="https://github.com/tugboatdotbot/hub/blob/main/docs/guide/README.md">Setup and privacy</a></div>
+    <p><a href="https://github.com/tugboatdotbot/hub/blob/main/assets/previews/painting.jpg">Meadow painting</a> by Tugboat Hub contributors, cropped in screenshots. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  </div>
+</footer>
+</body>
+</html>
