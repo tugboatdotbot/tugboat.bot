@@ -3,135 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="canonical" href="https://tugboat.bot/privacy.html">
-<title>Tugboat privacy</title>
-<meta name="description" content="What Tugboat does with your mail and messages, what it sends to Google and to the AI model, and how to take its permissions away.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
-<style>
-/* tugboat.bot/privacy, from site/pub/src/content/docs/privacy.md (Nov 13); website section added Nov 18. */
-:root { --bg: #f6f3ec; --panel: #fffdf8; --ink: #1d2733; --soft: #5b6573; --line: #e2dccf; --accent: #c8432b;
-	--font-head: 'Fraunces', Georgia, serif; --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-	--bg: #121820; --panel: #18202a; --ink: #ece7dc; --soft: #a2abb7; --line: #2a3442; --accent: #e8664c; color-scheme: dark; } }
-:root[data-theme="dark"] { --bg: #121820; --panel: #18202a; --ink: #ece7dc; --soft: #a2abb7; --line: #2a3442; --accent: #e8664c; color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--font-body); }
-a { color: var(--accent); text-underline-offset: 2px; }
-.page { max-width: 44rem; margin: 0 auto; padding: 2.5rem 16px 3rem; }
-h1 { font: 700 2.2rem/1.1 var(--font-head); margin: 0.4rem 0 0.6rem; }
-h2 { font: 600 1.25rem/1.3 var(--font-head); margin: 2rem 0 0.5rem; }
-p, li { max-width: 40rem; }
-.meta, .back { color: var(--soft); font-size: 0.9rem; }
-.short { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 0.4rem 1.3rem; }
-.table { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
-th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); }
-code { font-size: 0.88em; }
-.blank { background: #fff3b0; color: #1d2733; padding: 0 0.2rem; }
-</style>
-<!-- Cloudflare Web Analytics: counts visits without cookies (added Nov 19 at Otto's request) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ef85ecb2f5f54a8eaa55469e5325b684"}'></script>
+<title>Privacy | Tugboat</title>
+<meta name="description" content="How Tugboat Assistant uses connected accounts, what we keep during a free week and how to remove access.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="policy.css">
+<script>
+if (location.origin === 'https://tugboat.bot') {
+  const beacon = document.createElement('script')
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+  beacon.dataset.cfBeacon = '{"token": "ef85ecb2f5f54a8eaa55469e5325b684"}'
+  document.head.append(beacon)
+}
+</script>
 </head>
 <body>
-<main class="page">
-<p class="back"><a href="./">← Tugboat</a></p>
-<h1>Privacy</h1>
-<p class="meta">Last updated: December 7, 2026.</p>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Tugboat home"><img src="favicon.svg" alt="" width="42" height="42">Tugboat</a>
+    <a href="assistant/index.html">Assistant</a>
+    <a href="hub/index.html">Hub</a>
+    <a href="index.html#guides">Guides</a>
+  </nav>
+</header>
+<main>
+  <p class="kicker">Tugboat</p>
+  <h1>Privacy</h1>
+  <p class="meta">Updated December 16, 2026</p>
+  <p class="lead">Tugboat Assistant reads the accounts you connect to find messages that need attention and draft replies. You review each email before sending. We don’t sell or rent your data or use it for advertising.</p>
+  <p class="jump"><a href="#week">Free week</a><a href="#accounts">Accounts</a><a href="#remove">Remove access</a><a href="#website">Website</a><a href="#hub">Hub</a></p>
 
-<div class="short">
-<h2>The short version</h2>
-<ul>
-	<li>Tugboat runs in one of two places: on your own computer, or, during early access, on a small private server that we set up for you alone.</li>
-	<li>It reads your mail, your calendar and your WhatsApp and Signal messages, to tell you what matters and to prepare replies. It changes nothing in your mailbox.</li>
-	<li>It sends an email only when you have read it on a card and pressed Send. It sends that exact text, once.</li>
-	<li>To do this work, Tugboat passes the text it needs to an AI model (today Claude, by Anthropic). Your data is not used to train AI models, not sold, and not used for advertising.</li>
-	<li>Nobody on our side reads your mail or messages.</li>
-	<li>You can take the permission away at any time, on Tugboat's page or in your Google account.</li>
-</ul>
-</div>
+  <h2 id="week">Your free week</h2>
+  <h3>When you ask for a place</h3>
+  <p>Our signup service runs at Fly.io in the US. It stores your first name, email, optional answer, invite code if used, and the dates and status of your request. We use these to confirm your address, manage the waiting list and run your trial. We count requests by network to limit abuse.</p>
+  <p>Resend delivers the trial emails. We get a signup notification with your first name, your optional answer and any invite code. Please leave personal details out of that answer.</p>
+  <h3>Where your data goes</h3>
+  <p>We rent a separate machine for you at Fly.io in the US. It holds your connected account credentials, copies of messages and events, chats, drafts, lists and activity records. Our team can sign in for maintenance. We don’t open your mail, messages or files and would ask first if a repair needed that.</p>
+  <p>Fly.io handles connections to your machine and can technically access traffic and stored data. A separate service wakes machines and tracks their address, software version, timing, faults, device counts, which services are connected, resource use and AI costs. It doesn’t need the contents of your messages.</p>
+  <h3>When we delete it</h3>
+  <ul>
+    <li>Unconfirmed requests expire after 3 days. You can use your email link to leave the waiting list or end a trial early.</li>
+    <li>The ready email starts the clock. We schedule the machine and its contents for deletion after 7 days, or after 3 days if you never open it. Backups may remain temporarily. <a href="https://fly.io/docs/volumes/snapshots/">Fly.io keeps daily snapshots for 5 days by default</a>.</li>
+    <li>The signup service removes your name, email and answer 30 days after the trial ends or you leave. For completed trials it keeps a hash of your email for another 365 days to limit repeat trials. It also keeps hashes for bounced mail or spam complaints for 365 days to stop further mail.</li>
+  </ul>
+  <p>Those periods cover the signup service. Emails already delivered and service providers’ own records have separate retention periods. See the <a href="terms.html">free week terms</a>.</p>
 
-<h2>Who is responsible for what</h2>
-<ul>
-	<li><b>On your own computer:</b> Tugboat is software you install and run. Everything it keeps is in files on that computer. We do not operate it for you, we have no server it reports to, and we have no copy of anything it reads, writes or sends.</li>
-	<li><b>On an early-access server:</b> we rent a small server for you (from DigitalOcean, in the United States) and run Tugboat on it. One server holds one person. Nothing on it is shared with another person's Tugboat. We keep it updated and repair it, and to do that we can sign in to the server. We do not open your mail, your messages or your files.</li>
-	<li><b>The AI model provider</b> (Anthropic, for Claude) processes the text Tugboat sends it. On your own computer this goes through your own account. On an early-access server it goes through our account. Anthropic's terms for this kind of account say the text is not used to train its models. Anthropic's own <a href="https://www.anthropic.com/legal/privacy">privacy policy</a> applies.</li>
-	<li><b>Google</b> delivers the emails you send and keeps your mailbox and calendar, under Google's own terms.</li>
-</ul>
+  <h2 id="accounts">What Assistant can read and send</h2>
+  <p>Assistant uses the mail, calendar and messages you connect. It keeps copies so it can find them again. It doesn’t mark your messages as read or delete them. You can also connect mail with an app password or a calendar with its secret address where available.</p>
+  <p>For email, check the sender, recipients and full text on the card. Only when you press <b>Send</b> does a separate part of Assistant send the approved text. It records the message ID, thread ID and status. The AI model doesn’t get your Google access token.</p>
 
-<h2>What it reads</h2>
-<ul>
-	<li><b>Mail:</b> with the Google permission described below, or, if you set it up that way, with a mailbox password you made for it.</li>
-	<li><b>Calendar:</b> with the Google permission described below.</li>
-	<li><b>WhatsApp and Signal:</b> as a linked device, the same way WhatsApp Web works. You link it yourself and can remove it in WhatsApp or Signal at any time.</li>
-</ul>
-<p>It reads only. It does not mark anything as read, change anything or delete anything. Copies of what it read are kept on the computer or server where your Tugboat runs, so it can find things again.</p>
-<p>To tell you what matters, keep your list and write replies, it sends the text it needs to the AI model.</p>
+  <h3>Permissions requested by Connect Google</h3>
+  <p>Google may display an unverified app warning. Check the requested access before you decide whether to connect.</p>
+  <dl>
+    <dt><code>openid</code> and <code>email</code></dt>
+    <dd>Identify the Google account so you can check the address you connected.</dd>
+    <dt><code>gmail.readonly</code></dt>
+    <dd>Read mail, labels and settings to find important messages and prepare replies. This permission doesn’t allow changing or deleting mail.</dd>
+    <dt><code>gmail.send</code></dt>
+    <dd>Send email from your address after you approve it.</dd>
+    <dt><code>calendar.readonly</code></dt>
+    <dd>Read calendars and events to see what’s coming up.</dd>
+    <dt><code>calendar.events</code></dt>
+    <dd>This permission can also create, edit and delete events on calendars you can edit. Assistant currently reads events. It requests this broader permission in advance.</dd>
+  </dl>
+  <p>Tugboat’s use and transfer of information received from Google APIs to other apps follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
 
-<h2>What it asks Google for, and why</h2>
-<p>When you press Connect Google, Google asks you to allow these:</p>
-<div class="table"><table>
-	<tr><th>Permission</th><th>What it allows</th><th>Why Tugboat needs it</th></tr>
-	<tr><td><b>View your email messages and settings</b> (<code>gmail.readonly</code>)</td><td>Reading your mail and its labels. It does not allow changing or deleting mail.</td><td>Needed to tell you what matters and to prepare replies.</td></tr>
-	<tr><td><b>Send email on your behalf</b> (<code>gmail.send</code>)</td><td>Sending an email from your address.</td><td>Needed to send a reply you approved on a card.</td></tr>
-	<tr><td><b>See your calendars</b> (<code>calendar.readonly</code>)</td><td>Reading your calendars and events.</td><td>Needed to know your day and what is coming.</td></tr>
-	<tr><td><b>View and edit events</b> (<code>calendar.events</code>)</td><td>Adding or changing an event.</td><td>Tugboat does this only when you ask it to. Today it only reads.</td></tr>
-	<tr><td><b>Your email address</b> (<code>openid</code>, <code>email</code>)</td><td>Seeing which address signed in, and nothing else of your account.</td><td>Needed to check that you connected the mailbox you meant to.</td></tr>
-</table></div>
+  <h3>Messaging accounts</h3>
+  <p>Where available, WhatsApp and Signal connect as linked devices through unofficial software. These connections read messages. WhatsApp can restrict or ban your number for using unofficial software. Linking is optional.</p>
 
-<h2>When it sends</h2>
-<ul>
-	<li>Only after you have seen the message on a card, with the address it goes from, every recipient and the whole text, and pressed <b>Send</b>.</li>
-	<li>Exactly that text, once. If you edit it, your edited version is the one that is sent.</li>
-	<li>No AI agent in Tugboat holds the permission to send. The part that holds it, which has no AI in it, sends what you approved and nothing else.</li>
-</ul>
+  <h3>AI processing</h3>
+  <p>Assistant sends Claude, by Anthropic, the text needed for each job. This can include messages, calendar entries and your requests. Hosted trials use our API account. <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training">Anthropic excludes API inputs and outputs from training by default</a>. We don’t use your data to train AI models.</p>
 
-<h2>What it keeps, and where</h2>
-<p>All on the computer or server where your Tugboat runs:</p>
-<ul>
-	<li>Google's permission, in a file of its own. It is never shown on the page, written to a log, or given to the AI model.</li>
-	<li>Copies of the mail, events and messages it read.</li>
-	<li>For each email it sent: Google's id for the message and for its thread, and a status number.</li>
-	<li>The cards, your list and the record of what Tugboat did.</li>
-</ul>
-<p>On your own computer, nothing of this is sent to us. Another program running under the same user can read these files, as it can read any of that user's files.</p>
-<p>On an early-access server, these files are on the server we rent for you. When you stop using Tugboat, or ask us to, we delete the server and everything on it. Write to <a href="mailto:hello@tugboat.bot">hello@tugboat.bot</a>.</p>
+  <h3>Other Assistant setups</h3>
+  <p>Earlier hosted setups may use DigitalOcean or Fly.io in the US. The host can access stored data. The same maintenance and AI access rules apply. Contact us to delete a hosted setup. If you run Assistant yourself, its files stay on that computer. Programs running as your user can read them. AI requests use your own provider account and its data settings.</p>
 
-<h2>What it never does</h2>
-<ul>
-	<li>It does not sell, rent or share your data with anyone.</li>
-	<li>It does not use your data for advertising.</li>
-	<li>It does not use your data, or let it be used, to train AI models.</li>
-	<li>Nobody on our side reads your mail or messages. On an early-access server we could reach the files to repair the server; we do not open them, and we would ask you first if a repair ever needed it.</li>
-	<li>The AI model gets the text of the mail, events and messages it needs for your requests. It never gets Google's permission itself.</li>
-</ul>
-<p>Tugboat's use and transfer of information received from Google APIs to any other app adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+  <h2 id="remove">Remove access</h2>
+  <p>Deleting a trial machine and revoking account permissions are separate steps. Disconnecting an account doesn’t erase copies already stored.</p>
+  <ul>
+    <li>In Assistant, open Settings, then Status. Choose <b>Disconnect</b> for the mailbox. This removes the local credential and asks Google to revoke access. Check or remove access in <a href="https://myaccount.google.com/linkedapps">your Google account</a> under Tugboat.</li>
+    <li>Remove any app password you created for Assistant. In Google Calendar, reset the secret address if you shared it.</li>
+    <li>In WhatsApp or Signal, open Linked devices and remove Tugboat if listed.</li>
+  </ul>
 
-<h2>How to take the permission away</h2>
-<ol>
-	<li><b>On Tugboat's page:</b> open Settings, then Status, and press <b>Disconnect</b> for the mailbox. That deletes Google's permission from the computer or server.</li>
-	<li><b>At Google:</b> go to <a href="https://myaccount.google.com/linkedapps">your Google Account's third-party connections</a>, signed in as that address. Choose Tugboat, then <b>See details</b>, <b>Remove access</b>, <b>Confirm</b>.</li>
-</ol>
-<p>The permission also ends by itself if you change your Google password, or if Tugboat does not use it for six months.</p>
+  <h2 id="website">This website</h2>
+  <p>The separate Assistant updates form sends your email, setup preference and optional answer to Google Forms. We keep them in a Google Sheet to contact you about availability. Email us to leave the list.</p>
+  <p>To measure visits, some pages send the page path, referral source or campaign, screen size category and a random browser ID to Google Forms. Clearing site data removes that ID. The free week form counts visits with a source category and screen size category, without that ID. We also use Cloudflare Web Analytics. Some pages load fonts from Google.</p>
 
-<h2>This website</h2>
-<ul>
-	<li><b>Early access list.</b> When you leave your email (and, if you like, an answer to our one question), it is
-		stored in a Google Sheet that only we can open. We use it to write to you when Tugboat is ready, and for nothing
-		else. It is never shared or sold. To be removed, write to <a href="mailto:hello@tugboat.bot">hello@tugboat.bot</a>.</li>
-	<li><b>Visit counting.</b> To know how many people visit and which posts bring them, each page view records the page,
-		the site you came from, whether you are on a phone or a computer, and a random number kept in your browser (so a
-		second visit counts as the same visitor). No cookies, no IP address, no name, nothing used for ads. Clearing your
-		browser's site data removes the random number. We also count visits with Cloudflare Web Analytics. It uses no
-		cookies and does not follow you to other sites.</li>
-	<li>The page loads its fonts from Google Fonts.</li>
-</ul>
-
-<h2>Questions</h2>
-<p>Write to <a href="mailto:hello@tugboat.bot">hello@tugboat.bot</a>.</p>
-
-<h2>Changes</h2>
-<p>This page is dated at the top. When what Tugboat does with your data changes, this page changes first.</p>
+  <h2 id="hub">Tugboat Hub</h2>
+  <p><a href="hub/index.html">Hub</a> is a separate household screen. It works without Assistant. The <a href="https://github.com/tugboatdotbot/hub/blob/main/docs/guide/README.md#what-leaves-the-home">Hub privacy guide</a> explains which optional features send data outside your home.</p>
+  <h2>Questions or deletion requests</h2>
+  <p>Write to <a href="mailto:hello@tugboat.bot">hello@tugboat.bot</a>.</p>
 </main>
+<footer>
+  <div class="wrap">
+    <div><a href="index.html">Tugboat</a><a href="assistant/index.html#try">Free week</a><a href="terms.html">Free week terms</a></div>
+    <a href="mailto:hello@tugboat.bot">hello@tugboat.bot</a>
+  </div>
+</footer>
 </body>
 </html>

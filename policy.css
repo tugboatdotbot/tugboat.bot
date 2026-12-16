@@ -1,0 +1,20 @@
+main { width: min(90%, 43rem); margin: clamp(2.4rem, 6vw, 5rem) auto 5rem; }
+main p, li, dd { text-wrap: pretty; }
+h1 { font-size: clamp(2.5rem, 5vw, 3.9rem); }
+h2 { margin: 2.25rem 0 .7rem; font-size: clamp(1.55rem, 3vw, 1.95rem); line-height: 1.15; }
+h3 { margin-top: 1.3rem; }
+p + p, li + li { margin-top: .65rem; }
+ul { padding-left: 1.25rem; }
+li::marker { color: var(--sea); }
+.lead { margin: 1.3rem 0 1.8rem; font-size: 1.15rem; }
+.jump { display: flex; gap: .55rem 1.3rem; flex-wrap: wrap; padding-block: 1rem; border-block: 1px solid var(--line); font-size: 1rem; }
+.callout { background: var(--panel); padding: 1rem 1.35rem; border-left: 4px solid var(--sea); }
+.meta { color: var(--soft); font-size: .9rem; }
+dl { padding: .4rem 1.25rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+dt { color: var(--sea); margin-top: .8rem; }
+dd { margin: .2rem 0 0; }
+code { font-size: .94em; }
+@media (max-width: 480px) {
+  main { font-size: 1rem; }
+  .lead { font-size: 1.07rem; }
+}

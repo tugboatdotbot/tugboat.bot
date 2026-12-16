@@ -11,16 +11,16 @@
 <meta name="theme-color" content="#f6f3ec">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<meta name="referrer" content="no-referrer">
 <style>
+@font-face { font-family: Fraunces; src: url("../hub/fonts/t-fraunces-600-latin.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Inter; src: url("../hub/fonts/t-inter-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 /* tugboat.bot/try/: the free week. Form, confirm, status and delete on one page. Colours, fonts, the button and the
    inputs are copied from the front page (site/tugboat-bot/index.html), so the two read as one site. Phone first: one
    column, nothing wider than the screen, one main button per state, no box inside a box. */
 :root {
 	--bg: #f6f3ec; --panel: #fffdf8; --ink: #1d2733; --soft: #5b6573; --line: #e2dccf;
-	--hull: #c8432b; --tb-k: #1d2733; --cabin: #f2e6c9; --sea: #2f6f8f; --accent: #c8432b; --accent-ink: #fff; --ok: #2f8a5a;
+	--hull: #c8432b; --tb-k: #1d2733; --cabin: #f2e6c9; --sea: #2f6f8f; --accent: #bc3e28; --accent-ink: #fff; --ok: #2f8a5a;
 	--font-head: 'Fraunces', Georgia, serif;
 	--font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
 }
@@ -99,6 +99,7 @@ footer a { color: var(--soft); }
 <style id="demo-style">
 /* demo.html only: the switcher bar. Everything below it is the page itself. */
 .demo-bar { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; align-items: center; padding: 8px 10px; background: #1d2733; color: #fff; font: 600 14px/1.2 system-ui, sans-serif; }
+.demo-bar span { flex: none; }
 .demo-bar select { flex: 1 1 auto; min-width: 0; font: 500 16px system-ui, sans-serif; padding: 6px; border-radius: 6px; border: 0; }
 .demo-bar button { flex: none; width: 38px; height: 36px; border-radius: 6px; border: 0; background: #f2e6c9; color: #1d2733; font: 700 18px/1 system-ui, sans-serif; cursor: pointer; }
 </style>
@@ -119,7 +120,7 @@ footer a { color: var(--soft); }
 
 <header class="bar">
 	<div class="wrap">
-		<a class="brand" href="../" aria-label="Tugboat home"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tug"/></svg>Tugboat</a>
+		<a class="brand" href="../index.html" aria-label="Tugboat home"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tug"/></svg>Tugboat</a>
 	</div>
 </header>
 
@@ -129,21 +130,22 @@ footer a { color: var(--soft); }
 	<!-- The first heading is also a fallback for link previews. Only the signup service knows whether signups are open. -->
 	<section class="screen" data-screen="loading">
 		<h1>Try Tugboat free for a week</h1>
-		<p class="lead">Your own AI assistant on a private machine. No card, nothing to install.</p>
-		<noscript><a class="btn" href="../#join">Get early access</a></noscript>
+		<p class="lead">Tugboat Assistant checks your inbox and drafts replies. You press Send. No card, nothing to install.</p>
+		<noscript><a class="btn" href="../assistant/index.html#join">Get early access</a></noscript>
 	</section>
 
 	<!-- No server address, or the stop switch is on: today's early-access list. -->
 	<section class="screen" data-screen="paused" hidden>
 		<h1>Sign-ups are paused for now.</h1>
-		<p class="lead">Join the early-access list instead: one email when it's ready. Your address isn't shared or used for anything else.</p>
-		<a class="btn" href="../#join">Get early access</a>
+		<p class="lead">Join the Assistant updates list to hear when you can run it on your own computer.</p>
+		<a class="btn" href="../assistant/index.html#join">Get early access</a>
 	</section>
 
 	<section class="screen" data-screen="form" hidden>
 		<h1>Try Tugboat free for a week</h1>
-		<p class="lead">Your own AI assistant on a private machine. No card, nothing to install.</p>
+		<p class="lead">Tugboat Assistant checks your inbox and drafts replies. You press Send. No card, nothing to install.</p>
 		<p class="note" data-if="full">Every free week is taken right now. Ask anyway: you join the waiting list and move up by yourself.</p>
+		<p class="small">For ages 18 and up. Use only your own accounts. Google may show an unverified app warning. The optional WhatsApp connection uses unofficial software and could put your number at risk of a ban.</p>
 		<form id="ask" novalidate>
 			<div class="field">
 				<label for="first">Your first name</label>
@@ -167,9 +169,9 @@ footer a { color: var(--soft); }
 			</div>
 			<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 			<div id="check"></div>
+			<p class="small">We’ll email you a link to confirm. Read the <a href="../terms.html" target="_blank" rel="noopener">Terms</a> and <a href="../privacy.html" target="_blank" rel="noopener">Privacy policy</a> before requesting a week.</p>
 			<button class="btn" type="submit" id="send">Send me the link</button>
 			<p class="err" data-err="form" role="alert" hidden></p>
-			<p class="small">We email you a link to confirm. One week, then it's deleted. <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p>
 		</form>
 		<details>
 			<summary>What it is, and what we keep</summary>
@@ -184,15 +186,15 @@ footer a { color: var(--soft); }
 				<li>Not finished. Things will break. Tell us at hello@tugboat.bot.</li>
 				<li>Not on your computer. The machine is ours, so we could reach what's on it. We don't open it.</li>
 				<li>Not for bank passwords.</li>
-				<li>Not kept. After 7 days, or 3 days without opening it, the machine is deleted with everything on it.</li>
+				<li>We schedule deletion 7 days after the ready email, or after 3 days if you never open the trial. Backups may remain temporarily.</li>
 			</ul>
 			<h2>What we keep</h2>
 			<ul>
 				<li>On your machine: what it reads, your chats and your list. Deleted with the machine.</li>
-				<li>With us: your first name, your email and what you write here, to run your week. Deleted 30 days after it.</li>
-				<li>Fly.io runs the machine. Claude, by Anthropic, gets the text each job needs and doesn't train on it.</li>
+				<li>The signup service removes your name, email and answer 30 days after you leave or the trial ends. It can keep a hash of your email longer.</li>
+				<li>Fly.io hosts the machine. Anthropic’s Claude processes the text needed for each task. Resend delivers trial emails.</li>
 			</ul>
-			<p class="small">More: <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p>
+			<p class="small"><a href="../privacy.html#week" target="_blank" rel="noopener">Privacy and retention</a> · <a href="../terms.html" target="_blank" rel="noopener">Terms</a></p>
 		</details>
 	</section>
 
@@ -212,7 +214,7 @@ footer a { color: var(--soft); }
 		<h1 data-if="!site">This invite is full.</h1>
 		<h1 data-if="site">Every free week is taken right now.</h1>
 		<p class="lead">You can still join the early-access list.</p>
-		<a class="btn" href="../#join">Get early access</a>
+		<a class="btn" href="../assistant/index.html#join">Get early access</a>
 		<button class="plain" type="button" data-go="code" data-if="site">Have an invite code?</button>
 	</section>
 
@@ -316,8 +318,9 @@ footer a { color: var(--soft); }
 		<p class="lead" data-if="reason=unopened">It wasn't opened in 3 days, so the seat went to the next person.</p>
 		<p class="lead" data-if="reason=asked">You asked us to delete it.</p>
 		<p class="lead" data-if="reason=owner">We ended it early.</p>
-		<a class="btn" href="../#join">Keep me posted</a>
-		<p class="small">One email when it's ready. Your address isn't shared or used for anything else.</p>
+		<p class="small"><a href="../privacy.html#remove">Remove any remaining account permissions</a>.</p>
+		<a class="btn" href="../assistant/index.html#join">Keep me posted</a>
+		<p class="small">Get an email when setup on your own computer is ready.</p>
 	</section>
 
 	<section class="screen" data-screen="expired" hidden>
@@ -358,7 +361,7 @@ footer a { color: var(--soft); }
 
 <footer>
 	<div class="wrap">
-		<p><a href="../">tugboat.bot</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:hello@tugboat.bot">hello@tugboat.bot</a></p>
+		<p><a href="../index.html">tugboat.bot</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="mailto:hello@tugboat.bot">hello@tugboat.bot</a></p>
 	</div>
 </footer>
 
@@ -891,7 +894,7 @@ const Logic = (() => {
 		const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
 		root.dataset.theme = dark ? 'light' : 'dark'
 	})
-	go(0)
+	go(location.hash === '#form' ? 1 : 0)
 })()
 </script>
 </body>
