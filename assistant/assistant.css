@@ -1,0 +1,49 @@
+.intro, .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8%;
+  padding-block: clamp(3rem, 5.5vw, 5rem);
+  align-items: center;
+}
+.lead { font-size: clamp(1.05rem, 1.45vw, 1.22rem); color: var(--soft); margin: 1.5rem 0 1.8rem; max-width: 24em; }
+.actions, .row { display: flex; flex-wrap: wrap; gap: 1rem 1.3rem; align-items: center; }
+.actions a + a { font-size: .95rem; font-weight: 600; }
+.example { overflow: hidden; background: #dce8ef; border-radius: 24px; padding: 8% 0 0; }
+.phone {
+  margin: auto;
+  width: 75%;
+  max-width: 22.5rem;
+  border: 7px solid #20272b;
+  border-radius: 34px 34px 0 0;
+  box-shadow: 0 0 0 2px #626667, 0 20px 35px #18334344;
+  border-bottom: none;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.34;
+}
+figcaption { font-size: .84rem; color: var(--soft); margin-top: .9rem; text-align: center; }
+.band { background: var(--panel); border-block: 1px solid var(--line); }
+.split p:not(.kicker) { color: var(--soft); margin: 1rem 0 1.3rem; max-width: 25rem; }
+.films { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+video { width: 100%; aspect-ratio: 9 / 16; display: block; background: #101010; border-radius: 14px; }
+.lower { align-items: start; }
+#questions h3 { margin: 0 0 1rem; }
+details { border-top: 1px solid var(--line); }
+summary { padding-block: .85rem; cursor: pointer; font-weight: 600; }
+details p:not(.kicker) { margin-top: 0; font-size: .95rem; max-width: none; }
+#join { border-bottom: 0; }
+#join h2 { font-size: clamp(1.85rem, 3vw, 2.25rem); }
+#join p { margin-bottom: 0; }
+label { font-size: .9rem; font-weight: 600; }
+.row { margin-top: .5rem; gap: .6rem; }
+input[type=email], select, textarea { border: 1px solid var(--line); padding: .7rem; font: 1rem/1.5 Inter, sans-serif; flex: 1 1 12rem; min-width: 0; border-radius: 10px; }
+textarea { flex-basis: 100%; resize: vertical; }
+@media (max-width: 800px) {
+  .intro, .split { grid-template-columns: 1fr; gap: 2rem; padding-block: 3rem; }
+  .intro h1 { font-size: clamp(2.25rem, 10.1vw, 3.85rem); }
+  .lead { margin-block: 1rem 1.3rem; }
+  .phone { width: 86%; }
+  .actions { gap: 1rem; }
+  .actions a + a { font-size: .88rem; }
+  .films { gap: .75rem; }
+  .split p:not(.kicker) { max-width: none; }
+}

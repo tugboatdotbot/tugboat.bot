@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugboat Assistant | Your inbox, with replies ready</title>
+<meta name="description" content="Tugboat Assistant finds emails that need an answer and prepares replies for you to check, edit and send. See a sample or request a free week.">
+<link rel="canonical" href="https://tugboat.bot/assistant/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tugboat">
+<meta property="og:url" content="https://tugboat.bot/assistant/">
+<meta property="og:title" content="Tugboat Assistant | You press Send.">
+<meta property="og:description" content="See which messages need you and check the replies your assistant has prepared.">
+<meta property="og:image" content="https://tugboat.bot/og.png">
+<meta property="og:image:alt" content="Tugboat does the work. You press Send.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="assistant.css">
+<script defer src="../site.js"></script>
+<script defer src="../visits.js"></script>
+<script defer src="updates.js"></script>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../" aria-label="Tugboat home"><img src="../favicon.svg" alt="" width="42" height="42">Tugboat</a>
+    <a href="../assistant/" aria-current="page">Assistant</a>
+    <a href="../hub/">Hub</a>
+    <a href="../#guides">Guides</a>
+    <a class="button" href="#try">Free week</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap intro" id="how">
+    <div>
+      <p class="kicker">Tugboat Assistant</p>
+      <h1>Replies ready.<br><em>You press Send.</em></h1>
+      <p class="lead">Your personal AI assistant finds the messages that need an answer and drafts replies. Read the original, edit the draft or leave it for later.</p>
+      <div class="actions">
+        <a class="button" href="#try">Try a free week <span aria-hidden="true">↓</span></a>
+        <a href="#see">Watch the demos</a>
+      </div>
+    </div>
+    <figure>
+      <div class="example">
+        <div class="phone">
+          <img src="reply.png" width="1170" height="2532" alt="Dana needs a decision by noon about installing shelves. The suggested reply reads “Thursday at 9 works. See you then.” There are options to send, edit or wait.">
+        </div>
+      </div>
+      <figcaption>A draft for Dana from a fictional inbox</figcaption>
+    </figure>
+  </section>
+
+  <section class="band" id="see">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">How it works</p>
+        <h2>What needs your attention?</h2>
+        <p>Start with a short list of messages that need a decision. Connect Gmail, your calendar or WhatsApp. If someone hasn’t replied, Tugboat can draft a follow-up for you to review.</p>
+        <p>These clips use fictional messages.</p>
+        <a href="../guide/">Read the Assistant guide ↗</a>
+      </div>
+      <div class="films">
+        <figure>
+          <video controls playsinline preload="none" src="../morning.mp4" poster="../morning.jpg" aria-label="A morning list of messages and draft replies"></video>
+          <figcaption>The morning list</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" src="../nudge.mp4" poster="../nudge.jpg" aria-label="Following up when a reply hasn’t arrived"></video>
+          <figcaption>A follow-up</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap split lower" id="try">
+    <div id="about">
+      <p class="kicker">Hosted preview</p>
+      <h2>Try it for a week</h2>
+      <p>Request a free week on a private machine we host for you. Connect Gmail and pick a message you’ve been meaning to answer.</p>
+      <p>No card or installation required. If all spots are taken, you can join the waiting list.</p>
+      <a class="button" href="../try/">Request a free week <span aria-hidden="true">↗</span></a>
+    </div>
+    <div id="questions">
+      <h3>Before you connect</h3>
+      <details id="safety" open>
+        <summary>Where does my email go?</summary>
+        <p>The trial runs on a machine we rent in the US. Our team can technically access it. Claude, from Anthropic, processes the text needed for each task. <a href="../privacy.html">Read the privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>When does it send a reply?</summary>
+        <p>You decide whether to send each reply. Open the draft to check the recipient, change the wording or put it off.</p>
+      </details>
+      <details>
+        <summary>What happens when the week ends?</summary>
+        <p>We delete the trial machine and its contents after seven days, or after three days if you never open it. You can also end your trial early.</p>
+      </details>
+      <details>
+        <summary>Do I need Tugboat Hub?</summary>
+        <p>No. <a href="../hub/">Hub</a> is a separate household screen. You can use the assistant by itself.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="band" id="join">
+    <div class="wrap split">
+      <div>
+        <h2>Want to run it at home?</h2>
+        <p>Join the Assistant list for an email when setup on your own computer is ready.</p>
+      </div>
+      <div>
+        <form data-join hidden>
+          <label for="email">Your email</label>
+          <div class="row">
+            <input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            <input class="sr" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <select name="want" aria-label="Setup preference (optional)">
+              <option value="">Setup preference (optional)</option>
+              <option>Set it up myself (free)</option>
+              <option>Set it up for me</option>
+              <option>A ready-made box</option>
+              <option>Not sure yet</option>
+            </select>
+            <textarea name="slips" aria-label="What slips through the cracks for you? (optional)" placeholder="What slips through the cracks for you? (optional)" rows="2"></textarea>
+            <button class="button" type="submit">Keep me posted</button>
+          </div>
+          <p role="status"></p>
+        </form>
+        <a class="live" hidden href="https://tugboat.bot/#join">Open the live signup list ↗</a>
+        <noscript>Email <a href="mailto:hello@tugboat.bot">hello@tugboat.bot</a> to ask about early access.</noscript>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><a href="../">Tugboat</a><a href="../guide/">Assistant guide</a><a href="../privacy.html">Privacy</a><a href="mailto:hello@tugboat.bot">hello@tugboat.bot</a></div>
+    <div><a href="https://www.youtube.com/@tugboatdotbot">YouTube</a><a href="https://www.linkedin.com/company/tugboatdotbot">LinkedIn</a><a href="https://www.instagram.com/tugboat.bot/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596394393035">Facebook</a><a href="https://bsky.app/profile/tugboat.bot">Bluesky</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+h1 { text-align: center; padding: clamp(2.5rem, 4.5vw, 4.25rem) 0 clamp(2rem, 3.6vw, 3.4rem); }
+.products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.1rem, 2.1vw, 2rem); }
+.product {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--wash);
+  border-radius: 24px;
+  padding: clamp(1.65rem, 3vw, 2.8rem) clamp(1.65rem, 3vw, 2.8rem) 0;
+  color: #1d2733;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  container-type: inline-size;
+}
+.mail { --wash: #e0ebf3; --product: #22577a; }
+.kitchen { --wash: #e1ebdc; --product: #285a45; }
+.product h2 { font-size: clamp(2rem, 3vw, 2.75rem); }
+.product p { margin-block: .9rem 1.4rem; font-size: clamp(1rem, 1.3vw, 1.15rem); color: #344759; line-height: 1.5; max-width: 25em; }
+.choice { display: flex; align-items: center; gap: .65rem 1.1rem; flex-wrap: wrap; }
+.choice small { font-size: .86rem; color: #405261; }
+.choice a { background: var(--product); color: white; }
+.choice a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.choice a:focus-visible { outline-color: var(--product); }
+.illustration { position: relative; height: 58cqw; margin-top: 9cqw; }
+.illustration img {
+  position: absolute;
+  border: 1.7cqw solid #1e272a;
+  box-shadow: 0 0 0 1.5px #687170, 0 8px 32px -8px #1727334f;
+  transition: transform .32s ease;
+}
+.inbox { width: 72%; left: 2%; border-radius: 7cqw; height: 74cqw; object-fit: cover; object-position: center 89%; }
+.meadow { width: 98%; left: 1%; border-radius: 4.5cqw; }
+.callout {
+  position: absolute;
+  right: -2%;
+  top: 27cqw;
+  width: 61%;
+  padding: 3.4cqw 4cqw;
+  background: #fffdf8;
+  border-radius: 3.7cqw;
+  font-size: 3.75cqw;
+  line-height: 1.36;
+  letter-spacing: -.015em;
+  box-shadow: 0 1px 2px #15232c15, 0 12px 35px -6px #1d273336;
+}
+.callout div { display: flex; align-items: center; gap: 1.6cqw; color: var(--product); font-size: 3.25cqw; font-weight: 600; margin-bottom: 1.4cqw; }
+.callout svg { width: 4.5cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kitchen .callout { top: 32cqw; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product:hover .illustration img { transform: translateY(-5px); }
+}
+.independent { color: var(--soft); text-align: center; font-size: .98rem; margin: 1.7rem auto 3.2rem; }
+#guides { display: grid; grid-template-columns: .65fr 1fr 1fr; gap: 3rem; padding: 2.6rem 0 3.7rem; border-top: 1px solid var(--line); }
+#guides h2 { font-size: 2rem; }
+#guides a { text-decoration: none; }
+#guides a:hover b { text-decoration: underline; }
+#guides span { display: block; margin-top: .4rem; line-height: 1.5; font-size: .95rem; color: var(--soft); }
+@media (prefers-color-scheme: dark) {
+  .mail { --wash: #233949; --product: #1b5178; }
+  .kitchen { --wash: #223c34; --product: #285a45; }
+  .product { color: var(--ink); }
+  .product p, .choice small { color: #d1dce0; }
+  .choice a { background: #fffdf8; color: var(--product); }
+  .choice a:focus-visible { outline-color: white; }
+  .callout { color: #1d2733; }
+}
+@media (max-width: 1030px) {
+  .choice { align-items: start; flex-direction: column; }
+  .choice small { font-size: .83rem; }
+  .product p { min-height: 4.5em; }
+}
+@media (max-width: 800px) {
+  h1 { font-size: clamp(2.35rem, 9.7vw, 3.6rem); padding: 2rem 0; }
+  h1 em { display: block; }
+  .products { grid-template-columns: 1fr; }
+  .product { padding: 1.5rem 1.4rem 0; border-radius: 18px; }
+  .product h2 { font-size: clamp(1.65rem, 7vw, 2.2rem); }
+  .product p { min-height: 0; font-size: .98rem; margin-block: .65rem 1rem; }
+  .choice { flex-direction: row; align-items: center; gap: .5rem .75rem; }
+  .choice a { min-height: 44px; font-size: .89rem; padding: .65rem .8rem; gap: .4rem; }
+  .choice small { font-size: .76rem; }
+  .illustration { height: 54cqw; margin-top: 7cqw; }
+  .inbox { object-position: center 92%; }
+  .callout { top: 24cqw; width: 65%; font-size: 4.2cqw; }
+  .kitchen .callout { top: 22cqw; }
+  .callout div { font-size: 3.8cqw; }
+  .independent { max-width: 22em; margin-bottom: 2.1rem; }
+  #guides { grid-template-columns: 1fr; gap: 1.4rem; padding-block: 2rem; }
+}
